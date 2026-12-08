@@ -232,11 +232,11 @@ class PlayerViewModel(private val app: Application) : AndroidViewModel(app) {
         refreshVolume(true)
     }
 
-    fun setVolume(f: Float) {
-        val v = (f.coerceIn(0f, 1f) * maxVol()).roundToInt()
-        if (v != audio.getStreamVolume(AudioManager.STREAM_MUSIC))
-            audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0)
-        refreshVolume(true)
+    fun updateVolume(f: Float) {
+    val v = (f.coerceIn(0f, 1f) * maxVol()).roundToInt()
+    if (v != audio.getStreamVolume(AudioManager.STREAM_MUSIC))
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0)
+    refreshVolume(true)
     }
 
     // ---------------------------------------------------------------- song edits
