@@ -273,8 +273,8 @@ private fun Carousel(vm: PlayerViewModel, openList: () -> Unit, onMenu: (Song) -
                                 val ad = abs(d)
                                 translationX = sign(d) * shiftOf(ad) * cardWpx
                                 // left cards turn counter-clockwise, right cards clockwise (facing the centre)
-                                rotationY = -d.coerceIn(-1f, 1f) * 65f
-                                cameraDistance = 16f * this.density
+                                rotationY = -d.coerceIn(-1f, 1f) * 60f
+                                cameraDistance = 24f * this.density
                                 // playing card x1.1, all others x0.9
                                 val s = scaleOf(ad) * (0.9f + 0.2f * t)
                                 scaleX = s; scaleY = s
