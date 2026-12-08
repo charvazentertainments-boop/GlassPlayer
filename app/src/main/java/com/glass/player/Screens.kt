@@ -54,7 +54,7 @@ class Metrics(val w: Dp, val h: Dp) {
     val margin = w * 0.143f          // side margin of cards, grid, dock
     val cardW = w * 0.29f            // base size of a carousel card (playing = x1.1, others = x0.9)
     val cardH = cardW * 1.27f
-    val pageW = cardW * 0.77f        // distance between neighbouring cards
+    val pageW = cardW * 0.66f        // distance between neighbouring cards
     val panelH = w * 0.096f          // control pill height
 }
 
@@ -65,7 +65,7 @@ private const val LOOP_PAGES = 200_000
 private const val LOOP_BASE = 100_000
 private fun startPage(index: Int, n: Int) = LOOP_BASE - LOOP_BASE % n + index
 
-private fun shiftOf(a: Float) = if (a <= 1f) 0.77f * a else 0.77f + 0.29f * (a - 1f)
+private fun shiftOf(a: Float) = if (a <= 1f) 0.66f * a else 0.66f + 0.27f * (a - 1f)
 private fun scaleOf(a: Float) = if (a <= 1f) 1f - 0.04f * a else max(0.96f - 0.11f * (a - 1f), 0.5f)
 
 fun Modifier.fadeEdges(top: Dp, bottom: Dp): Modifier = this
@@ -273,7 +273,7 @@ private fun Carousel(vm: PlayerViewModel, openList: () -> Unit, onMenu: (Song) -
                                 val ad = abs(d)
                                 translationX = sign(d) * shiftOf(ad) * cardWpx
                                 // left cards turn counter-clockwise, right cards clockwise (facing the centre)
-                                rotationY = -d.coerceIn(-1f, 1f) * 60f
+                                rotationY = -d.coerceIn(-1f, 1f) * 55f
                                 cameraDistance = 24f * this.density
                                 // playing card x1.1, all others x0.9
                                 val s = scaleOf(ad) * (0.9f + 0.2f * t)
