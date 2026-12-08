@@ -38,6 +38,8 @@ object PlayerHolder {
         p.addListener(object : Player.Listener {
             override fun onAudioSessionIdChanged(audioSessionId: Int) { fx.attach(audioSessionId) }
         })
+        p.shuffleModeEnabled = prefs.shuffle
+        p.repeatMode = prefs.repeatMode
         p.setPlaybackSpeed(prefs.speed)
         p.setSkipSilenceEnabled(prefs.skipSilence)
         fx.attach(p.audioSessionId)
